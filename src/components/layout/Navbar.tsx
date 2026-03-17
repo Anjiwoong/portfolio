@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 const navItems = [
@@ -43,10 +44,15 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
 
-        {/* 로고: 이니셜 아이콘 + 이름 */}
+        {/* 로고: 프로필 사진 + 이름 */}
         <Link href="#" className="group flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-transform duration-200 group-hover:scale-105">
-            AJ
+          <div className="relative h-9 w-9 overflow-hidden rounded-xl ring-2 ring-blue-500/30 transition-all duration-200 group-hover:ring-blue-400/60">
+            <Image
+              src="/profile.jpg"
+              alt="안지웅"
+              fill
+              className="object-cover object-[30%_10%]"
+            />
           </div>
           <div className="hidden sm:block">
             <p className="text-sm font-semibold leading-none">안지웅</p>
