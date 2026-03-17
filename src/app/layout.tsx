@@ -13,8 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "개발자 포트폴리오",
+  title: "안지웅 | Frontend Developer",
+  description: "React · TypeScript 기반 보안 솔루션과 엔터프라이즈 대시보드를 설계·구현해온 프론트엔드 개발자 안지웅의 포트폴리오입니다.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
