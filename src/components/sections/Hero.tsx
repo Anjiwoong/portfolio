@@ -1,34 +1,40 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import Link from "next/link";
-
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 const terminalLines = [
-  { type: "cmd",    text: "whoami" },
-  { type: "output", text: "안지웅 · Frontend Developer" },
-  { type: "cmd",    text: "cat interests.txt" },
-  { type: "output", text: "React, TypeScript, GraphQL" },
-  { type: "output", text: "보안 솔루션, 데이터 시각화" },
-  { type: "cmd",    text: "echo $STATUS" },
-  { type: "output", text: "✔  Available for new opportunities", color: "text-emerald-400" },
+  { type: 'cmd', text: 'whoami' },
+  { type: 'output', text: '안지웅 · Frontend Developer' },
+  { type: 'cmd', text: 'cat interests.txt' },
+  { type: 'output', text: 'React, TypeScript, GraphQL' },
+  { type: 'output', text: '보안 솔루션, 데이터 시각화' },
+  { type: 'cmd', text: 'echo $STATUS' },
+  {
+    type: 'output',
+    text: '✔  Available for new opportunities',
+    color: 'text-emerald-400',
+  },
 ];
 
 function TypingText({ text, onDone }: { text: string; onDone: () => void }) {
-  const [displayed, setDisplayed] = useState("");
+  const [displayed, setDisplayed] = useState('');
 
   useEffect(() => {
-    setDisplayed("");
+    setDisplayed('');
     let i = 0;
     const iv = setInterval(() => {
       i++;
       setDisplayed(text.slice(0, i));
-      if (i >= text.length) { clearInterval(iv); onDone(); }
+      if (i >= text.length) {
+        clearInterval(iv);
+        onDone();
+      }
     }, 38);
     return () => clearInterval(iv);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
   return (
@@ -42,8 +48,8 @@ function TypingText({ text, onDone }: { text: string; onDone: () => void }) {
 }
 
 function TypewriterRole() {
-  const text = "Frontend Developer";
-  const [displayed, setDisplayed] = useState("");
+  const text = 'Frontend Developer';
+  const [displayed, setDisplayed] = useState('');
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -51,7 +57,10 @@ function TypewriterRole() {
     const iv = setInterval(() => {
       i++;
       setDisplayed(text.slice(0, i));
-      if (i >= text.length) { clearInterval(iv); setDone(true); }
+      if (i >= text.length) {
+        clearInterval(iv);
+        setDone(true);
+      }
     }, 60);
     return () => clearInterval(iv);
   }, []);
@@ -59,7 +68,11 @@ function TypewriterRole() {
   return (
     <span className="text-blue-300">
       {displayed}
-      <span className={`inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle ${done ? "animate-pulse" : ""}`} />
+      <span
+        className={`inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle ${
+          done ? 'animate-pulse' : ''
+        }`}
+      />
     </span>
   );
 }
@@ -69,9 +82,12 @@ function Terminal() {
   const [typingDone, setTypingDone] = useState(false);
 
   useEffect(() => {
-    if (visibleCount >= terminalLines.length) { setTypingDone(true); return; }
+    if (visibleCount >= terminalLines.length) {
+      setTypingDone(true);
+      return;
+    }
     const line = terminalLines[visibleCount];
-    if (line.type === "output") {
+    if (line.type === 'output') {
       const t = setTimeout(() => setVisibleCount((c) => c + 1), 180);
       return () => clearTimeout(t);
     }
@@ -84,26 +100,33 @@ function Terminal() {
         <span className="h-3 w-3 rounded-full bg-red-500/80" />
         <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
         <span className="h-3 w-3 rounded-full bg-green-500/80" />
-        <span className="ml-3 text-xs text-white/30 font-mono">zsh  ~  portfolio</span>
+        <span className="ml-3 text-xs text-white/30 font-mono">
+          zsh ~ portfolio
+        </span>
       </div>
 
       {/* 내용 */}
       <div className="p-5 font-mono text-sm space-y-1.5 min-h-[220px]">
         {terminalLines.slice(0, visibleCount + 1).map((line, i) => {
-          const isCurrentCmd = line.type === "cmd" && i === visibleCount;
+          const isCurrentCmd = line.type === 'cmd' && i === visibleCount;
           return (
             <div key={i} className="leading-6">
-              {line.type === "cmd" ? (
+              {line.type === 'cmd' ? (
                 <span className="flex items-center gap-2">
                   <span className="text-blue-400 select-none">❯</span>
                   {isCurrentCmd ? (
-                    <TypingText text={line.text} onDone={() => setVisibleCount((c) => c + 1)} />
+                    <TypingText
+                      text={line.text}
+                      onDone={() => setVisibleCount((c) => c + 1)}
+                    />
                   ) : (
                     <span className="text-foreground">{line.text}</span>
                   )}
                 </span>
               ) : (
-                <span className={`pl-5 ${line.color ?? "text-muted-foreground"}`}>
+                <span
+                  className={`pl-5 ${line.color ?? 'text-muted-foreground'}`}
+                >
                   {line.text}
                 </span>
               )}
@@ -141,17 +164,15 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(99,179,237,1) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,1) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
+            'linear-gradient(rgba(99,179,237,1) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,1) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
         }}
       />
 
       <div className="relative mx-auto w-full max-w-5xl">
         <div className="grid items-center gap-16 lg:grid-cols-2">
-
           {/* 좌측: 텍스트 */}
           <div className="space-y-10">
-
             {/* 이름 블록 */}
             <div className="space-y-3">
               <motion.p
@@ -171,8 +192,13 @@ export default function Hero() {
               </motion.h1>
 
               {/* 역할 타이핑 */}
-              <motion.div {...fadeUp(0.2)} className="flex items-center gap-2 h-8">
-                <span className="font-mono text-muted-foreground/40 text-sm select-none">const role =</span>
+              <motion.div
+                {...fadeUp(0.2)}
+                className="flex items-center gap-2 h-8"
+              >
+                <span className="font-mono text-muted-foreground/40 text-sm select-none">
+                  const role =
+                </span>
                 <span className="font-mono text-sm font-semibold">
                   "<TypewriterRole />"
                 </span>
@@ -180,31 +206,52 @@ export default function Hero() {
             </div>
 
             {/* 한 줄 소개 */}
-            <motion.p {...fadeUp(0.3)} className="text-base text-muted-foreground leading-7 max-w-sm border-l-2 border-blue-500/40 pl-4">
-              보안 솔루션·엔터프라이즈 대시보드를 설계·구현해온
-              프론트엔드 개발자입니다.
+            <motion.p
+              {...fadeUp(0.3)}
+              className="text-base text-muted-foreground leading-7 max-w-sm border-l-2 border-blue-500/40 pl-4"
+            >
+              보안 솔루션·엔터프라이즈 대시보드를 설계·구현해온 프론트엔드
+              개발자입니다.
             </motion.p>
 
             {/* 스탯 */}
-            <motion.div {...fadeUp(0.4)} className="flex items-center gap-0 divide-x divide-border/50">
+            <motion.div
+              {...fadeUp(0.4)}
+              className="flex items-center gap-0 divide-x divide-border/50"
+            >
               {[
-                { value: "3년+", label: "경력" },
-                { value: "6+", label: "프로젝트" },
-                { value: "14+", label: "컴포넌트" },
+                { value: '3년+', label: '경력' },
+                { value: '6+', label: '프로젝트' },
+                { value: '14+', label: '컴포넌트' },
               ].map((stat) => (
                 <div key={stat.label} className="px-6 first:pl-0">
-                  <p className="text-3xl font-bold text-blue-300 tabular-nums">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+                  <p className="text-3xl font-bold text-blue-300 tabular-nums">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </motion.div>
 
             {/* CTA */}
             <motion.div {...fadeUp(0.5)} className="flex flex-wrap gap-3">
-              <Button render={<Link href="#projects" />} nativeButton={false} size="lg" className="px-8 shadow-lg shadow-primary/20">
+              <Button
+                render={<Link href="#projects" />}
+                nativeButton={false}
+                size="lg"
+                className="px-8 shadow-lg shadow-primary/20"
+              >
                 프로젝트 보기
               </Button>
-              <Button render={<Link href="#contact" />} nativeButton={false} variant="outline" size="lg" className="px-8">
+              <Button
+                render={<Link href="#contact" />}
+                nativeButton={false}
+                variant="outline"
+                size="lg"
+                className="px-8"
+              >
                 연락하기
               </Button>
             </motion.div>
@@ -214,7 +261,11 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.5 }}
+            transition={{
+              duration: 0.9,
+              ease: [0.25, 0.1, 0.25, 1],
+              delay: 0.5,
+            }}
             className="hidden lg:block"
           >
             <Terminal />
@@ -228,10 +279,12 @@ export default function Hero() {
           transition={{ delay: 1.4, duration: 0.8 }}
           className="absolute bottom-[-80px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-xs text-muted-foreground/40 tracking-widest uppercase">scroll</span>
+          <span className="text-xs text-muted-foreground/40 tracking-widest uppercase">
+            scroll
+          </span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
             className="h-10 w-px bg-gradient-to-b from-blue-400/40 to-transparent"
           />
         </motion.div>
