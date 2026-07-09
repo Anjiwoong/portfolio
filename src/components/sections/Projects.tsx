@@ -18,6 +18,7 @@ import Link from "next/link";
 type Project = {
   title: string;
   subtitle: string;
+  company: string;
   period: string;
   description: string;
   highlights: string[];
@@ -31,6 +32,7 @@ const projects: Project[] = [
   {
     title: "F-Avata CCE",
     subtitle: "보안 취약점 자동 진단 시스템",
+    company: "(주)소프트프릭",
     period: "2023.10 ~ 현재",
     description:
       "다양한 플랫폼 환경의 시스템 자산을 대상으로 보안 컨설팅과 동일한 수준의 취약점 진단을 자동으로 수행하는 솔루션.",
@@ -55,6 +57,7 @@ const projects: Project[] = [
   {
     title: "i-SeMOS",
     subtitle: "통합 접근제어 보안 솔루션",
+    company: "(주)소프트프릭",
     period: "2023.10 ~ 현재",
     description:
       "시스템에 접근하는 계정의 권한 및 접근을 통합 관리하여 내부 보안을 강화하는 솔루션. 레거시(jQuery) 분석부터 신규 프론트엔드 아키텍처 설계까지 주도.",
@@ -78,6 +81,7 @@ const projects: Project[] = [
   {
     title: "F-APIm Security",
     subtitle: "API 보안 위협 AI 탐지 플랫폼",
+    company: "(주)소프트프릭",
     period: "2023.10 ~ 현재",
     description:
       "OWASP API Security Top 10 기준 API 보안 위협을 AI로 탐지하고 대응하는 통합 플랫폼. 2025 I-SEC 국제 시큐리티 콘퍼런스 시연.",
@@ -101,6 +105,7 @@ const projects: Project[] = [
   {
     title: "KOTSA Dashboard",
     subtitle: "도로교통공단 시스템 모니터링 대시보드",
+    company: "(주)소프트프릭",
     period: "2023.10 ~ 현재",
     description:
       "도로교통공단 시스템의 실시간 성능/상태를 모니터링하는 대시보드. Prometheus 메트릭 수집부터 실시간 차트 시각화까지 전체 개발 담당.",
@@ -123,6 +128,7 @@ const projects: Project[] = [
   {
     title: "Winus_Delivery",
     subtitle: "배송관리 하이브리드 앱",
+    company: "주식회사 아이로브",
     period: "2023.03 ~ 2023.07",
     description:
       "Cordova 기반의 배송관리 앱 WINUS_DELIVERY를 Ionic/Vue3를 사용해 하이브리드 앱으로 전환하는 프로젝트. 다양한 모바일 기기 환경에 대응하는 반응형 UI 구축.",
@@ -145,6 +151,7 @@ const projects: Project[] = [
   {
     title: "Winus_Web",
     subtitle: "배송관리 웹 시스템 리뉴얼",
+    company: "주식회사 아이로브",
     period: "2023.03 ~ 2023.07",
     description:
       "Velocity·jQuery 기반의 배송관리 시스템 WINUS_WEB을 Vue3 Composition API로 전환하고 새로운 UI/UX로 리뉴얼하는 프로젝트.",
@@ -178,6 +185,7 @@ function ProjectModal({ project }: { project: Project }) {
                 <CardTitle className="text-lg group-hover:text-blue-300 transition-colors">{project.title}</CardTitle>
                 <span className="text-xs text-muted-foreground whitespace-nowrap pt-0.5">{project.period}</span>
               </div>
+              <p className="text-xs text-muted-foreground/80">{project.company}</p>
               <p className="text-sm text-muted-foreground">{project.subtitle}</p>
             </div>
           </CardHeader>
@@ -211,6 +219,7 @@ function ProjectModal({ project }: { project: Project }) {
           <div className="flex items-start justify-between gap-4 pr-6">
             <div className="space-y-2">
               <DialogTitle className="text-2xl font-bold">{project.title}</DialogTitle>
+              <p className="text-xs text-muted-foreground">{project.company}</p>
               <p className="text-base text-blue-400">{project.subtitle}</p>
             </div>
             <span className="shrink-0 rounded-full border border-border/50 bg-muted/50 px-3 py-1 text-xs text-muted-foreground">

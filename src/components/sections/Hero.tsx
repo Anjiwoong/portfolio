@@ -188,7 +188,7 @@ export default function Hero() {
             {/* 스탯 */}
             <motion.div {...fadeUp(0.4)} className="flex items-center gap-0 divide-x divide-border/50">
               {[
-                { value: "2+", label: "년 경력" },
+                { value: "3년+", label: "경력" },
                 { value: "6+", label: "프로젝트" },
                 { value: "14+", label: "컴포넌트" },
               ].map((stat) => (
