@@ -42,10 +42,10 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6">
 
         {/* 로고: 프로필 사진 + 이름 */}
-        <Link href="#" className="group flex items-center gap-3">
+        <Link href="#" className="group flex shrink-0 items-center gap-3">
           <div className="relative h-9 w-9 overflow-hidden rounded-xl ring-2 ring-blue-500/30 transition-all duration-200 group-hover:ring-blue-400/60">
             <Image
               src="/profile.jpg"
@@ -61,14 +61,14 @@ export default function Navbar() {
         </Link>
 
         {/* 네비게이션 */}
-        <ul className="flex items-center gap-1">
+        <ul className="flex min-w-0 items-center gap-0.5 sm:gap-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.href.replace("#", "");
             return (
-              <li key={item.href}>
+              <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`relative inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 sm:px-4 sm:py-2 sm:text-sm ${
                     isActive
                       ? "text-blue-300 bg-blue-500/10"
                       : "text-muted-foreground hover:text-foreground hover:bg-white/5"
@@ -76,7 +76,7 @@ export default function Navbar() {
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-4 rounded-full bg-blue-400" />
+                    <span className="absolute bottom-0.5 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-blue-400 sm:bottom-1" />
                   )}
                 </Link>
               </li>
