@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { FadeUp, FadeIn } from '@/components/ui/animate';
+import { experiences } from '@/data/experience';
 
 export default function About() {
   return (
@@ -57,6 +58,29 @@ export default function About() {
             </div>
           </FadeUp>
 
+          <FadeUp delay={0.25}>
+            <div className="pt-1">
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
+                Experience
+              </p>
+              <ul className="border-t border-border">
+                {experiences.map((item) => (
+                  <li
+                    key={item.company}
+                    className="flex flex-col gap-1 border-b border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  >
+                    <span className="font-semibold text-foreground">
+                      {item.company}
+                    </span>
+                    <span className="text-sm text-muted-foreground tabular-nums">
+                      {item.period}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </FadeUp>
+
           <FadeUp delay={0.3}>
             <div className="grid grid-cols-2 gap-4 pt-2">
               <div>
@@ -64,12 +88,6 @@ export default function About() {
                   이메일
                 </p>
                 <p className="font-medium">dkswldnd10@gmail.com</p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                  경력
-                </p>
-                <p className="font-medium">2년 6개월+</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
